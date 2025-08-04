@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elite Escort Models</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/js/intlTelInput.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/css/intlTelInput.min.css" />
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: white;
+      color: #111;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .iti { width: 100%; }
+    .iti input {
+      background-color: #f1f1f1;
+      color: #111;
+      border-radius: 0.375rem;
+      padding-left: 130px !important;
+      height: 3rem;
+      font-size: 1rem;
+      border: none;
+      width: 100%;
+    }
+    .iti--separate-dial-code .iti__selected-flag {
+      background-color: #ddd !important;
+      border-radius: 0.375rem 0 0 0.375rem !important;
+      width: 120px !important;
+      top: 0 !important;
+      left: 0 !important;
+      box-shadow: none !important;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+    }
+    .iti--separate-dial-code .iti__selected-dial-code { margin-left: 8px; }
+    .iti__flag { transform: scale(1.2); margin-left: 4px; }
+    .iti__country-list { background-color: #eee !important; color: #111; }
+    .iti__country:hover { background-color: #ccc !important; }
+    .lang-switch {
+      appearance: none;
+      background: #f1f1f1;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      color: #333;
+      cursor: pointer;
+    }
+    .header-fixed {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: white;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .side-animation {
+      position: fixed;
+      top: 50%;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle at center, rgba(255,192,203,0.4), transparent);
+      animation: pulse 3s infinite ease-in-out;
+      z-index: 0;
+    }
+    .left-animation { left: 0; transform: translateY(-50%); }
+    .right-animation { right: 0; transform: translateY(-50%); }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1) translateY(-50%); opacity: 0.6; }
+      50% { transform: scale(1.2) translateY(-50%); opacity: 0.2; }
+    }
+    .model-card {
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.5s ease-out forwards;
+      border-radius: 50% !important;
+      cursor: pointer;
+      background: #f9f9f9;
+      padding: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .model-card:hover {
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      transform: translateY(-5px);
+    }
+    .model-card img {
+      border-radius: 50% !important;
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0; top: 0;
+      width: 100vw; height: 100vh;
+      background-color: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+    .modal-content {
+      background: white;
+      max-width: 500px;
+      width: 100%;
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+    }
+    .modal-content img {
+      border-radius: 50%;
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 1rem auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+    .modal-content h2 {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .modal-content p {
+      text-align: center;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+    .modal-content textarea {
+      width: 100%;
+      resize: vertical;
+      min-height: 70px;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+    }
+    .modal-content button {
+      background-color: #ec4899;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+    .modal-content button:hover {
+      background-color: #db2777;
+    }
+    /* Sections styling */
+    section {
+      padding: 3rem 1rem 4rem;
+      max-width: 960px;
+      margin: auto;
+    }
+    section h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    section p {
+      text-align: center;
+      color: #444;
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Grid for models */
+    #models .models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+      gap: 1.5rem;
+      padding: 0 1rem;
+    }
+    /* Registration form */
+    #register form {
+      max-width: 400px;
+      margin: 0 auto;
+      background: #f9f9f9;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    #register form input, #register form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      resize: vertical;
+    }
+    #register form button {
+      background-color: #ec4899;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+    #register form button:hover {
+      background-color: #db2777;
+    }
+    #register .privacy-text {
+      font-size: 0.85rem;
+      color: #666;
+      text-align: center;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="side-animation left-animation"></div>
+  <div class="side-animation right-animation"></div>
+  <header class="header-fixed">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <h1 class="text-xl font-bold">Elite Escort</h1>
+      <nav class="space-x-4">
+        <a href="#home" class="hover:underline">Home</a>
+        <a href="#about" class="hover:underline">About</a>
+        <a href="#services" class="hover:underline">Services</a>
+        <a href="#models" class="hover:underline">Models</a>
+        <a href="#register" class="hover:underline">Register</a>
+      </nav>
+      <select class="lang-switch" id="langSelect" aria-label="Language switcher">
+        <option value="en">EN</option>
+        <option value="ru">RU</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="pt-24">
+    <section id="home">
+      <h2 data-en="Where Dreams Become Reality" data-ru="Где мечты становятся реальностью">Where Dreams Become Reality</h2>
+      <p data-en="Elite companionship tailored to your desires" data-ru="Элитное сопровождение, соответствующее вашим желаниям">
+        Elite companionship tailored to your desires
+      </p>
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80" alt="Hero" style="max-width: 100%; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin: 2rem auto; display: block;">
+    </section>
+
+    <section id="about">
+      <h2 data-en="About Us" data-ru="О нас">About Us</h2>
+      <p data-en="We provide luxury companionship services to discerning clients around the world."
+         data-ru="Мы предоставляем услуги элитного сопровождения взыскательным клиентам по всему миру.">
+         We provide luxury companionship services to discerning clients around the world.
+      </p>
+    </section>
+
+    <section id="services">
+      <h2 data-en="Our Services" data-ru="Наши услуги">Our Services</h2>
+      <p data-en="Discreet and professional companionship for elite occasions."
+         data-ru="Дискретное и профессиональное сопровождение для элитных мероприятий.">
+         Discreet and professional companionship for elite occasions.
+      </p>
+      <p data-en="Travel with class and elegance, anywhere in the world."
+         data-ru="Путешествуйте с классом и элегантностью по всему миру.">
+         Travel with class and elegance, anywhere in the world.
+      </p>
+      <p data-en="Unforgettable moments with handpicked models."
+         data-ru="Незабываемые моменты с отборными моделями.">
+         Unforgettable moments with handpicked models.
+      </p>
+    </section>
+
+    <section id="models">
+      <h2 data-en="Our Models" data-ru="Наши модели">Our Models</h2>
+      <div class="models-grid" id="modelsGrid">
+        <!-- Models inserted by JS -->
+      </div>
+    </section>
+
+    <section id="register">
+      <h2 data-en="Model Registration" data-ru="Регистрация модели">Model Registration</h2>
+      <form id="registrationForm" novalidate>
+        <input type="text" name="name" placeholder="Your Name" data-en-placeholder="Your Name" data-ru-placeholder="Ваше имя" required />
+        <input id="phoneInput" type="tel" name="phone" required />
+        <textarea name="message" rows="4" placeholder="Tell us about yourself" data-en-placeholder="Tell us about yourself" data-ru-placeholder="Расскажите о себе"></textarea>
+        <div style="margin-bottom: 1rem;">
+          <input type="checkbox" id="agreeCheck" required />
+          <label for="agreeCheck" data-en="I confirm that I provide truthful information and agree to the privacy policy."
+                 data-ru="Я подтверждаю, что предоставляю правдивую информацию и соглашаюсь с политикой конфиденциальности."></label>
+        </div>
+        <button type="submit" data-en="Submit" data-ru="Отправить">Submit</button>
+      </form>
+      <p class="privacy-text" data-en="We respect your privacy. All personal data you provide is kept strictly confidential and used only for registration purposes."
+         data-ru="Мы уважаем вашу конфиденциальность. Все предоставленные вами персональные данные строго конфиденциальны и используются только для регистрации."></p>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modelModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <div class="modal-content">
+      <span class="modal-close" role="button" aria-label="Close modal">&times;</span>
+      <img src="" alt="" id="modalImg" />
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+      <textarea id="modalComment" placeholder="Leave a comment..."></textarea>
+      <button id="modalSendBtn">Send</button>
+    </div>
+  </div>
+
+<script>
+  const models = [
+    { id: 1, name: { en: "Anna", ru: "Анна" }, img: "https://randomuser.me/api/portraits/women/65.jpg", desc: { en: "Elegant and charming", ru: "Элегантная и очаровательная" } },
+    { id: 2, name: { en: "Sofia", ru: "София" }, img: "https://randomuser.me/api/portraits/women/66.jpg", desc: { en: "Exotic beauty", ru: "Экзотическая красота" } },
+    { id: 3, name: { en: "Natalie", ru: "Натали" }, img: "https://randomuser.me/api/portraits/women/67.jpg", desc: { en: "Confident and stylish", ru: "Уверенная и стильная" } },
+    { id: 4, name: { en: "Isabella", ru: "Изабелла" }, img: "https://randomuser.me/api/portraits/women/68.jpg", desc: { en: "Refined and graceful", ru: "Изысканная и грациозная" } },
+    { id: 5, name: { en: "Eva", ru: "Ева" }, img: "https://randomuser.me/api/portraits/women/69.jpg", desc: { en: "Passionate and magnetic", ru: "Страстная и обаятельная" } },
+    { id: 6, name: { en: "Mila", ru: "Мила" }, img: "https://randomuser.me/api/portraits/women/70.jpg", desc: { en: "Bright and energetic", ru: "Яркая и энергичная" } },
+    { id: 7, name: { en: "Diana", ru: "Диана" }, img: "https://randomuser.me/api/portraits/women/71.jpg", desc: { en: "Luxurious and confident", ru: "Роскошная и уверенная" } },
+    { id: 8, name: { en: "Emily", ru: "Эмили" }, img: "https://randomuser.me/api/portraits/women/72.jpg", desc: { en: "Sophisticated and flirty", ru: "Утончённая и кокетливая" } },
+    { id: 9, name: { en: "Luna", ru: "Луна" }, img: "https://randomuser.me/api/portraits/women/73.jpg", desc: { en: "Gentle and alluring", ru: "Нежная и манящая" } },
+    { id: 10, name: { en: "Olivia", ru: "Оливия" }, img: "https://randomuser.me/api/portraits/women/74.jpg", desc: { en: "Classic elegance", ru: "Классическая элегантность" } },
+    { id: 11, name: { en: "Victoria", ru: "Виктория" }, img: "https://randomuser.me/api/portraits/women/75.jpg", desc: { en: "Intelligent and elegant", ru: "Умная и элегантная" } },
+    { id: 12, name: { en: "Zara", ru: "Зара" }, img: "https://randomuser.me/api/portraits/women/76.jpg", desc: { en: "Chic and charming", ru: "Шикарная и очаровательная" } },
+  ];
+
+  const modelsGrid = document.getElementById('modelsGrid');
+  const modal = document.getElementById('modelModal');
+  const modalImg = document.getElementById('modalImg');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalComment = document.getElementById('modalComment');
+  const modalSendBtn = document.getElementById('modalSendBtn');
+  const modalClose = modal.querySelector('.modal-close');
+
+  let currentLang = 'en';
+  let currentModel = null;
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    // Translate static texts
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.textContent = el.dataset[lang];
+    });
+    // Translate placeholders
+    document.querySelectorAll('[data-en-placeholder]').forEach(el => {
+      el.placeholder = el.dataset[lang + 'Placeholder'];
+    });
+    // Translate checkbox label
+    const checkboxLabel = document.querySelector('label[for="agreeCheck"]');
+    checkboxLabel.textContent = lang === 'en' ? "I confirm that I provide truthful information and agree to the privacy policy." : "Я подтверждаю, что предоставляю правдивую информацию и соглашаюсь с политикой конфиденциальности.";
+
+    // Render models names and descriptions
+    renderModels();
+  }
+
+  function renderModels() {
+    modelsGrid.innerHTML = '';
+    models.forEach((model, idx) => {
+      const card = document.createElement('div');
+      card.className = 'model-card';
+      card.style.animationDelay = `${idx * 0.1}s`;
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', model.name[currentLang]);
+      card.innerHTML = `
+        <img src="${model.img}" alt="${model.name[currentLang]}" />
+        <strong>${model.name[currentLang]}</strong>
+        <span>${model.desc[currentLang]}</span>
+      `;
+      card.addEventListener('click', () => openModal(model));
+      card.addEventListener('keypress', e => { if (e.key === 'Enter') openModal(model); });
+      modelsGrid.appendChild(card);
+    });
+  }
+
+  function openModal(model) {
+    currentModel = model;
+    modalImg.src = model.img;
+    modalImg.alt = model.name[currentLang];
+    modalTitle.textContent = model.name[currentLang];
+    modalDesc.textContent = model.desc[currentLang];
+    modalComment.value = '';
+    modal.style.display = 'flex';
+    modalComment.focus();
+  }
+
+  function closeModal() {
+    modal.style.display = 'none';
+    currentModel = null;
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', e => {
+    if (e.target === modal) closeModal();
+  });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modal.style.display === 'flex') closeModal();
+  });
+
+  modalSendBtn.addEventListener('click', () => {
+    if (!currentModel) return;
+    const comment = modalComment.value.trim();
+    if (!comment) {
+      alert(currentLang === 'en' ? "Please leave a comment before sending." : "Пожалуйста, оставьте комментарий перед отправкой.");
+      modalComment.focus();
+      return;
+    }
+    alert(currentLang === 'en' ? `Comment sent for ${currentModel.name.en}:\n${comment}` : `Комментарий отправлен для ${currentModel.name.ru}:\n${comment}`);
+    modalComment.value = '';
+    closeModal();
+  });
+
+  // Language switcher
+  document.getElementById('langSelect').addEventListener('change', e => setLanguage(e.target.value));
+
+  // Initialize intl-tel-input
+  const phoneInputField = document.querySelector("#phoneInput");
+  const iti = intlTelInput(phoneInputField, {
+    separateDialCode: true,
+    preferredCountries: ["us", "ru", "am"],
+  });
+
+  // Registration form validation
+  const regForm = document.getElementById('registrationForm');
+  regForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = regForm.name.value.trim();
+    const phone = phoneInputField.value.trim();
+    const agree = regForm.agreeCheck.checked;
+    if (!name) {
+      alert(currentLang === 'en' ? "Please enter your name." : "Пожалуйста, введите ваше имя.");
+      return;
+    }
+    if (!iti.isValidNumber()) {
+      alert(currentLang === 'en' ? "Please enter a valid phone number." : "Пожалуйста, введите корректный номер телефона.");
+      return;
+    }
+    if (!agree) {
+      alert(currentLang === 'en' ? "You must agree to the privacy policy." : "Вы должны согласиться с политикой конфиденциальности.");
+      return;
+    }
+    alert(currentLang === 'en' ? "Registration submitted successfully!" : "Регистрация успешно отправлена!");
+    regForm.reset();
+    iti.reset();
+  });
+
+  // On page load
+  setLanguage('en');
+</script>
+</body>
+</html>
